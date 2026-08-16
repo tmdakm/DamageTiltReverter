@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "damage_tilt_reverter",
+  "version": "${version}",
+  "name": "Damage Tilt Reverter",
+  "description": "A mod that reverts your damage tilt to ~1.19.4",
+  "authors": [],
+  "contact": {},
+  "license": "Apache-2.0",
+  "icon": "assets/damage_tilt_reverter/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "win.huangyu.damage_tilt_reverter.client.DamageTiltReverterDataGenerator"
+    ],
+    "client": [
+      "win.huangyu.damage_tilt_reverter.client.DamageTiltReverterClient"
+    ],
+    "modmenu": [
+      "win.huangyu.damage_tilt_reverter.client.DamageTiltReverterModMenu"
+    ],
+    "main": [
+      "win.huangyu.damage_tilt_reverter.DamageTiltReverter"
+    ]
+  },
+  "mixins": [
+    "damage_tilt_reverter.mixins.json",
+    {
+      "config": "damage_tilt_reverter.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "cloth-config": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
